@@ -73,5 +73,6 @@ Na lista de aquários é possível visualizar os detalhes onde o usuário visual
 _Figura 9 - Página de interface dos aquários registrados._
 
 O servidor funciona em escopo de sessão, assim vários usuários podem acessar a aplicação simultaneamente e a atualização dos dados ocorre em uma tarefa secundaria em um tempo configurável, acessando o Web Service publicado pelo Arduino.
-Repositório:
+
+### _**3.3.3. Repositório**_
 O código do projeto, as issues, futuras melhorias e erros encontrados estam disponíveis em: https://github.com/kevinmmartins/MyQuarium
