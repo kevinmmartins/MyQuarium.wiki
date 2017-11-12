@@ -3,8 +3,10 @@ Neste projeto, apenas a temperatura da água tem um controle direto, enquanto qu
 
 ## **2.1. Dimensionamento dos Equipamentos**
 ### _**2.1.1. Filtro**_
-Um filtro deve ter filtragem mecânica, química e orgânica, e a capacidade (em l⁄h) de cerca de 5 a 10 vezes o volume do aquário, considerando a carga orgânica que a espécie vai produzir (AQUAFLUX,2017). O Betta splendens é uma espécie que produz pouca carga orgânica. Considerando estes fatores, a vazão do filtro deverá ser de:  
-30×5=150 l⁄h  
+Um filtro deve ter filtragem mecânica, química e orgânica, e a capacidade (em l⁄h) de cerca de 5 a 10 vezes o volume do aquário, considerando a carga orgânica que a espécie vai produzir (AQUAFLUX,2017). O Betta splendens é uma espécie que produz pouca carga orgânica. Considerando estes fatores, a vazão do filtro deverá ser de:
+  
+**30 × 5=150 l⁄h**  
+
 Sendo assim, optou-se pelo filtro tipo hang on da marca Atman, e do modelo HF-0100, que tem uma vazão especificada de 160 l⁄h. O ciclo de filtragem que será aplicado será o de 8:1, ou seja, 8 períodos de filtragem fraca (com pouca vazão) e 1 período de filtragem máxima (vazão nominal do filtro). Neste caso, os períodos serão de 15 minutos, pelo que o filtro deverá funcionar em velocidade máxima durante 15 minutos e em velocidade baixa durante 2 horas.
 
 ### _**2.1.2. Resfriamento**_
