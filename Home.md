@@ -32,7 +32,7 @@ Um aquecedor para um aquário deve tem uma potência (em W) igual ao seu volume 
 
 ![Diagrama de Blocos MyQuarium](https://user-images.githubusercontent.com/33406094/32694861-cbbb7a5c-c732-11e7-9a29-d51acaed9c34.jpg)
 
-Figura 1 - Diagrama funcional do sistema
+_Figura 1 - Diagrama funcional do sistema_
 
 A arquitetura principal do sistema é constituída de três microcontroladores da plataforma Arduino: uma delas (Arduino Mega) será o módulo de controle principal, ao qual se deu o nome de Módulo de Comunicação, que contará com o módulo Ethernet. Este recebe as informações do usuário para a configuração do sistema, e envia medições de temperatura e de funcionamento do filtro. Este comunica-se com o Web Server de gerenciamento do sistema, que armazena as informações e gera a página web de interface de gerência. Os outros dois microcontroladores têm a função de controlar os módulos de controle AC e o sistema de controle por PWM. Ao conjunto de microcontrolador e módulo de controle, se deu o nome de Módulo de Controle.
 
@@ -49,18 +49,18 @@ Os módulos de controle AC funcionam pelo princípio de disparo de TRIAC (Triode
 
 ![Forma de Onda do Dimmer](https://user-images.githubusercontent.com/33406094/32694876-f49590d4-c732-11e7-9b7e-cbe09ec2da74.jpg)
 
-Figura 2 - Formas de onda na saída do módulo de controle AC (fonte: http://www.newtoncbraga.com.br)
+_Figura 2 - Formas de onda na saída do módulo de controle AC (fonte: http://www.newtoncbraga.com.br)_
  
 A conversão do nível de potência em um sinal de potência, no caso dos módulos de controle AC, demanda uma capacidade de processamento maior do microcontrolador, pois dependem da sensibilização do ponto de tensão 0V da onda senoidal de potência que provém da rede elétrica, sendo esta a razão pela qual os módulos de controle AC foram acoplados a microcontroladores segregados, e não ao microcontrolador principal. Um código mais extenso não permitiria ao microcontrolador realizar a sensibilização e disparar o TRIAC do módulo de controle AC a tempo de conseguir realizar o controle. Sendo assim, praticamente todo o núcleo de processamento se encontra no módulo de comunicação, deixando os microcontroladores dos módulos de controle livres para lidarem com controle do sinal AC.
 Para o controle das ventoinhas, é utilizado um sinal PWM de frequência 500Hz e tensão de pico 12V. A plataforma Arduino emite o sinal em frequência 500Hz (padrão da plataforma), através de um algoritmo estabelecido em sua biblioteca principal, com tensão de pico de 5V, e este sinal, por sua vez, controla um transístor de potência modelo TIP122, alimentado por uma fonte chaveada.
 
 ![Ligação do Termistor ao Microcontrolador](https://user-images.githubusercontent.com/33406094/32694875-f472e430-c732-11e7-8f89-a52122528a30.png)
 
-Figura 3 - Esquema de ligação do módulo de controle PWM (fonte: http://www.rcrowley.com/)
+_Figura 3 - Esquema de ligação do módulo de controle PWM (fonte: http://www.rcrowley.com/)_
 
 ![Sinal PWM](https://user-images.githubusercontent.com/33406094/32694867-cc68e84a-c732-11e7-99ea-dd1622c969cb.jpg)
 
-Figura 4 - Um sinal PWM e seus parâmetros (fonte: http://www.newtoncbraga.com.br/)
+_Figura 4 - Um sinal PWM e seus parâmetros (fonte: http://www.newtoncbraga.com.br/)_
  	 
 
 O módulo de controle PWM foi acoplado ao módulo de controle de resfriamento / ventilação pois este não demanda grande capacidade de processamento, e porque ambos os equipamentos (aquecedor e conjunto de ventiladores) controlam a temperatura e terão um controle codificado no mesmo barramento.
@@ -73,7 +73,7 @@ O fato do motor do filtro ser um motor síncrono não possibilita o seu controle
 
 ![Filtro com Servo adaptado](https://user-images.githubusercontent.com/33406094/32694877-f4b5cd04-c732-11e7-9985-630322ab36f6.png)
 
-Figura 5 - Filtro com adaptação de servo no registro de fluxo
+_Figura 5 - Filtro com adaptação de servo no registro de fluxo_
 
 **3.3. Aplicação**
 
@@ -87,7 +87,7 @@ Para realizar a componentização da aplicação está foi dividida em quatro bl
 
 ![Interface 01](https://user-images.githubusercontent.com/33406094/32694863-cbdb8c02-c732-11e7-9431-bbc4847e9f4d.png)
 
-Figura 6 - Esquema de interface entre usuário e módulo de comunicação
+_Figura 6 - Esquema de interface entre usuário e módulo de comunicação_
 
 Tecnologias utilizadas:
 * Java 8 – Linguagem utilizada no servidor;
@@ -107,19 +107,19 @@ Esta aplicação foi desenvolvida como um teste de conceito, assim não está em
 
 ![Pagina de Login](https://user-images.githubusercontent.com/33406094/32694864-cbfb0690-c732-11e7-8e95-06c180cc46c7.png)
 
-Figura 7 - Página de login na interface com o usuário.
+_Figura 7 - Página de login na interface com o usuário._
 
 Ao realizar o login o usuário irá visualizar todos os aquários cadastrados em seu usuário, poderá cadastrar novos aquários e realizar operações de CRUD (create, update, delete) com seu usuário.
 
 ![Interface Logada](https://user-images.githubusercontent.com/33406094/32694865-cc1e3034-c732-11e7-96dd-a654fdca13bb.png)
 
-Figura 8 - Página de interface do usuário logado
+_Figura 8 - Página de interface do usuário logado_
 
 Na lista de aquários é possível visualizar os detalhes onde o usuário visualizará o resumo daquela instancia de aquário, os dados recebidos da camada do Arduino além das operações de CRUD com a instância do aquário e com os dados recebidos.
 
 ![Interface Aquários](https://user-images.githubusercontent.com/33406094/32694866-cc465938-c732-11e7-9e60-6644987aee70.png)
 
-Figura 9 - Página de interface dos aquários registrados.
+_Figura 9 - Página de interface dos aquários registrados._
 
 O servidor funciona em escopo de sessão, assim vários usuários podem acessar a aplicação simultaneamente e a atualização dos dados ocorre em uma tarefa secundaria em um tempo configurável, acessando o Web Service publicado pelo Arduino.
 Repositório:
